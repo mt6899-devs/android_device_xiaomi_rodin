@@ -1,0 +1,26 @@
+//
+// Copyright (C) 2023 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libshim_codec2_hidl",
+    srcs: ["libshim_codec2_hidl.cpp"],
+    compile_multilib: "64",
+    shared_libs: [
+        "libcodec2_hidl@1.0",
+    ],
+    vendor: true,
+}
+
+cc_library_shared {
+    name: "libultrahdr_shim",
+    srcs: ["libultrahdr_shim.cpp"],
+    compile_multilib: "64",
+    shared_libs: [
+        "libjpeg",
+        "libultrahdr",
+    ],
+    vendor: true,
+}
