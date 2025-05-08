@@ -133,9 +133,6 @@ BOARD_USES_METADATA_PARTITION := true
 # Platform
 TARGET_BOARD_PLATFORM := mt6899
 
-# Power
-TARGET_POWER_LIBPERFMGR_MODE_EXTENSION_LIB := //$(DEVICE_PATH):libperfmgr-ext-xiaomi
-
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/configs/prop/odm.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/prop/vendor.prop
