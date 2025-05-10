@@ -896,8 +896,16 @@ vendor/etc/thermald-devices.conf
 
 # TouchFeature
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
+odm/bin/toucheventcheck
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
+odm/etc/init.panel_info.sh
+odm/lib64/libtouchreport.so
+odm/lib64/libtouchreport_alg_fts.so;DISABLE_CHECKELF
+odm/lib64/libtouchreport_alg_goodix.so
+odm/lib64/libtouchreport_hal.so
+odm/lib64/libtouchreport_sensor.so
+odm/lib64/libtensorflowlite_touch_c.so
 vendor/lib64/vendor.xiaomi.hw.touchfeature-V1-ndk.so
 
 
