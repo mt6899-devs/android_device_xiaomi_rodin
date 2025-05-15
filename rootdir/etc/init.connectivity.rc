@@ -44,3 +44,12 @@ service conninfra_loader /vendor/bin/conninfra_loader
     user system
     group system
     oneshot
+
+service vendor.wifi_hal_legacy /vendor/bin/hw/wifi-lazy
+    interface aidl android.hardware.wifi.IWifi/default
+    oneshot
+    disabled
+    class hal
+    capabilities NET_ADMIN NET_RAW SYS_MODULE
+    user wifi
+    group wifi gps

@@ -325,9 +325,7 @@ $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
-    android.hardware.wifi-service \
     hostapd \
-    libwifi-hal-wrapper \
     wpa_supplicant
 
 # Inherit the proprietary files
