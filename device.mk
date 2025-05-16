@@ -293,6 +293,13 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek/libmtkperf_client \
     hardware/xiaomi
 
+# Overlay
+PRODUCT_PACKAGES += \
+   CarrierConfigOverlayRodin \
+   FrameworksResOverlayRodin \
+   SystemUIOverlayRodin \
+   TelephonyResOverlayRodin
+   
 # Thermal
 PRODUCT_PACKAGES += \
      android.hardware.thermal-service.mediatek
