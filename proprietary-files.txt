@@ -419,6 +419,7 @@ vendor/lib64/vendor.xiaomi.hardware.mfidoca-V1-ndk.so
 odm/lib64/hw/fingerprint.goodix_fod.so:odm/lib64/hw/fingerprint.goodix_fod.default.so;FIX_SONAME
 odm/lib64/libgf_hal.so
 vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so
+odm/mitee/ta/a3ba6512-6e0e-4065-93165e4a7d04ca08.ta
 
 # FM
 vendor/firmware/fm_cust.cfg
