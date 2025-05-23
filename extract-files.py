@@ -71,7 +71,7 @@ blob_fixups: blob_fixups_user_type = {
      'vendor/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so',
      'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so',
      'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so',
-     'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V6-ndk.so', 'vendor/lib64/libgpud.so', 'odm/lib64/hw/displayfeature.default.so', 'vendor/lib64/hw/mt6899/vendor.mediatek.hardware.pq_aidl-impl.so'): blob_fixup()
+     'vendor/lib64/vendor.mediatek.hardware.pq_aidl-V6-ndk.so', 'vendor/lib64/libgpud.so', 'odm/lib64/hw/displayfeature.default.so', 'vendor/lib64/hw/mt6899/vendor.mediatek.hardware.pq_aidl-impl.so', 'vendor/lib64/libmtkcam_grallocutils_aidlv2helper.so', 'vendor/lib64/mt6899/libmtkcam_grallocutils.so'): blob_fixup()
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V6-ndk.so'),
 
     ('odm/lib64/libmt_mitee.so',
@@ -81,7 +81,7 @@ blob_fixups: blob_fixups_user_type = {
     ('vendor/lib64/mt6899/libpqconfig.so', 'odm/bin/hw/vendor.xiaomi.hw.touchfeature-service', 'vendor/bin/mnld', 'odm/lib64/libmiSensorCtrl.so', 'odm/lib64/libflatmode.so', 'odm/lib64/libcolortempmode.so', 'odm/lib64/libpaperMode.so', 'odm/lib64/libtruetone.so', 'odm/lib64/libsdr2hdr.so', 'odm/lib64/libmiBrightness.so', 'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl', 'odm/lib64/libhistprocess.so', 'odm/lib64/libdither.so', 'odm/lib64/libadaptivehdr.so', 'odm/lib64/libsre.so', 'odm/lib64/librhytheyecare.so', 'odm/lib64/libvideomode.so', 'vendor/lib64/mt6899/libaalservice.so', 'odm/lib64/hw/displayfeature.default.so'): blob_fixup()
         .replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V3-ndk.so'),
 
-    ('vendor/lib64/mt6899/libneuralnetworks_sl_driver_mtk_prebuilt.so', 'vendor/lib64/mt6899/libneuron_adapter_mgvi.so'): blob_fixup()
+    ('vendor/lib64/mt6899/libneuralnetworks_sl_driver_mtk_prebuilt.so', 'vendor/lib64/mt6899/libneuron_adapter_mgvi.so', 'odm/lib64/libwa_widelens_undistort.so', 'odm/lib64/libarcsoft_beautyshot.so'): blob_fixup()
         .clear_symbol_version('AHardwareBuffer_allocate')
         .clear_symbol_version('AHardwareBuffer_createFromHandle')
         .clear_symbol_version('AHardwareBuffer_describe')
@@ -90,6 +90,17 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('AHardwareBuffer_lockPlanes')
         .clear_symbol_version('AHardwareBuffer_release')
         .clear_symbol_version('AHardwareBuffer_unlock'),
+        
+    ('vendor/lib64/libcameraopt.so', 'vendor/lib64/mt6899/libmtkcam_taskmgr.so'): blob_fixup()
+          .add_needed('libprocessgroup_shim.so'),
+             
+           ('odm/lib64/camera/plugins/capture/com.xiaomi.plugin.jpegrAggr.so',
+     'odm/lib64/camera/plugins/capture/com.xiaomi.plugin.gainmap.so'): blob_fixup()
+        .replace_needed('libultrahdr.so', 'libultrahdr_rafi.so'),
+        
+        'vendor/lib64/libultrahdr_rafi.so': blob_fixup()
+        .replace_needed('libjpegdecoder.so', 'libjpegdecoder_rafi.so')
+                .replace_needed('libjpegencoder.so', 'libjpegencoder_rafi.so')
 }  # fmt: skip
 
 module = ExtractUtilsModule(

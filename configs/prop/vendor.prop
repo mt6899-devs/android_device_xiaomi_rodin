@@ -54,30 +54,33 @@ ro.vendor.bt.platform=6897
 vendor.bluetooth.ldac.abr=true
 
 # Camera
-camera.disable_zsl_mode=1
-persist.vendor.camera3.pipeline.bufnum.base.imgo=6
-persist.vendor.camera3.pipeline.bufnum.base.lcso=4
-persist.vendor.camera3.pipeline.bufnum.base.rrzo=6
-persist.vendor.camera3.pipeline.bufnum.base.rsso=5
-persist.vendor.camera3.pipeline.bufnum.min.high_ram.fdyuv=5
-persist.vendor.camera3.pipeline.bufnum.min.high_ram.imgo=7
-persist.vendor.camera3.pipeline.bufnum.min.high_ram.lcso=7
-persist.vendor.camera3.pipeline.bufnum.min.high_ram.rrzo=6
-persist.vendor.camera3.pipeline.bufnum.min.high_ram.rsso=7
-persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=5
-persist.vendor.camera3.pipeline.bufnum.min.low_ram.imgo=6
-persist.vendor.camera3.pipeline.bufnum.min.low_ram.lcso=6
-persist.vendor.camera3.pipeline.bufnum.min.low_ram.rrzo=6
-persist.vendor.camera3.pipeline.bufnum.min.low_ram.rsso=6
-ro.vendor.afbc.enable=3
 ro.vendor.camera.directfdyuv.support=1
-ro.vendor.camera3.zsl.default=260
-ro.vendor.hdr10plus.enable=1
+persist.vendor.camera3.pipeline.bufnum.min.high_ram.imgo=6
+persist.vendor.camera3.pipeline.bufnum.min.low_ram.imgo=5
+persist.vendor.camera3.pipeline.bufnum.base.imgo=3
+persist.vendor.camera3.pipeline.bufnum.min.high_ram.rrzo=5
+persist.vendor.camera3.pipeline.bufnum.min.low_ram.rrzo=5
+persist.vendor.camera3.pipeline.bufnum.base.rrzo=3
+persist.vendor.camera3.pipeline.bufnum.min.high_ram.lcso=7
+persist.vendor.camera3.pipeline.bufnum.min.low_ram.lcso=6
+persist.vendor.camera3.pipeline.bufnum.base.lcso=4
+persist.vendor.camera3.pipeline.bufnum.min.high_ram.rsso=6
+persist.vendor.camera3.pipeline.bufnum.min.low_ram.rsso=5
+persist.vendor.camera3.pipeline.bufnum.base.rsso=4
+persist.vendor.camera3.pipeline.bufnum.min.high_ram.fdyuv=5
+persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=5
+ro.vendor.camera.insensorzoom.support=0
+ro.vendor.camera.isp.support.colorspace=0
+persist.vendor.mifaced.fastlaunch=1
+ro.vendor.camera3.zsl.project=400
+persist.sys.miui.camera.version=mtk
 ro.vendor.mtk_camera_app_version=3
 ro.vendor.mtk_video_hevc_enc_support=1
 vendor.camera.mdp.cz.enable=1
 vendor.camera.mdp.dre.enable=1
 vendor.mtk.camera.app.fd.video=1
+ro.vendor.camera3.zsl.default=260
+ro.vendor.mtk_aov_app_support=1
 
 # Charging
 persist.vendor.accelerate.charge=true
@@ -302,7 +305,8 @@ ro.vendor.mtk_nn_support=1
 
 # Platform
 ro.vendor.mediatek.platform=MT6899
-ro.vendor.mediatek.version.release=alps-mp-u0.mp1.tc8sp1-V1
+ro.vendor.mediatek.version.branch=alps-mp-v0.mp1.tc8sp2
+ro.vendor.mediatek.version.release=alps-mp-v0.mp1.tc8sp2-V1
 
 # Power
 vendor.powerhal.interaction.min=10
