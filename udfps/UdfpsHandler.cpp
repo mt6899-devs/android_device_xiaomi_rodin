@@ -4,13 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-
 #define LOG_TAG "UdfpsHandler.rafi"
 
 #include <android-base/logging.h>
 #include <android-base/unique_fd.h>
 
 #include <fstream>
+#include <thread>
+#include <chrono>
 
 #include "UdfpsHandler.h"
 
@@ -31,7 +32,6 @@
 #define DISP_PARAM_LOCAL_HBM_OFF "0"
 #define DISP_PARAM_LOCAL_HBM_ON "1"
 
-
 #define FINGERPRINT_ACQUIRED_VENDOR 7
 
 namespace {
@@ -50,28 +50,25 @@ class XiaomiMT6899UdfpsHander : public UdfpsHandler {
         mDevice = device;
     }
 
-
     void onFingerDown(uint32_t /*x*/, uint32_t /*y*/, float /*minor*/, float /*major*/) {
         LOG(INFO) << __func__;
         setFingerDown(true);
     }
-
 
     void onFingerUp() {
         LOG(INFO) << __func__;
         setFingerDown(false);
     }
 
-
     void onAcquired(int32_t result, int32_t vendorCode) {
         LOG(INFO) << __func__ << " result: " << result << " vendorCode: " << vendorCode;
         if (result != FINGERPRINT_ACQUIRED_VENDOR) {
             setFingerDown(false);
             if (result == FINGERPRINT_ACQUIRED_GOOD) setFodStatus(FOD_STATUS_OFF);
-        } else if (vendorCode == 21 || vendorCode == 23) {
+        } else if (vendorCode == 20 || vendorCode == 22) {
             /*
              * vendorCode = 21 waiting for fingerprint authentication
-             * vendorCode = 23 waiting for fingerprint enroll
+             * vendorCode = 22 waiting for fingerprint enroll
              */
             setFodStatus(FOD_STATUS_ON);
         } else if (vendorCode == 44) {
@@ -80,15 +77,25 @@ class XiaomiMT6899UdfpsHander : public UdfpsHandler {
              */
             setFingerDown(false);
         }
-    }
+        
+ //  取得後にHBMを強制的に無効にする     
+ 
+        std::thread([=]() {       std::this_thread::sleep_for(std::chrono::seconds(3));
+        
+mDevice->extCmd(mDevice, COMMAND_NIT, PARAM_NIT_NONE);
 
+        set(DISP_PARAM_PATH,
+            std::string(DISP_PARAM_LOCAL_HBM_MODE) + " " +
+                    (DISP_PARAM_LOCAL_HBM_OFF));
+
+ }).detach(); 
+    }
 
     void cancel() {
         LOG(INFO) << __func__;
         setFingerDown(false);
         setFodStatus(FOD_STATUS_OFF);
     }
-
 
   private:
     fingerprint_device_t* mDevice;
@@ -110,16 +117,13 @@ class XiaomiMT6899UdfpsHander : public UdfpsHandler {
     }
 };
 
-
 static UdfpsHandler* create() {
     return new XiaomiMT6899UdfpsHander();
 }
 
-
 static void destroy(UdfpsHandler* handler) {
     delete handler;
 }
-
 
 extern "C" UdfpsHandlerFactory UDFPS_HANDLER_FACTORY = {
         .create = create,
