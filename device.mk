@@ -300,6 +300,7 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_PACKAGES += \
    CarrierConfigOverlayRodin \
    FrameworksResOverlayRodin \
+   SettingsResOverlayRodin \
    SystemUIOverlayRodin \
    TelephonyResOverlayRodin
    
