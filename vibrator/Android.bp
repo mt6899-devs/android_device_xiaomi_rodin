@@ -1,0 +1,52 @@
+Common_CFlags = ["-Wall"]
+Common_CFlags += ["-Werror"]
+
+cc_library_shared {
+    name: "vendor.rafi.hardware.vibrator.impl",
+    vendor: true,
+    cflags: Common_CFlags + select(soong_config_variable("qti_vibrator", "use_effect_stream"), {
+        "true": ["-DUSE_EFFECT_STREAM"],
+        default: [],
+    }),
+    srcs: [
+        "Vibrator.cpp",
+        "VibratorOffload.cpp",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libutils",
+        "liblog",
+        "libqtivibratoreffectoffload",
+        "libbinder_ndk",
+        "android.hardware.vibrator-V2-ndk",
+    ] + select(soong_config_variable("qti_vibrator", "effect_lib"), {
+        any @ value: [value],
+        default: ["libqtivibratoreffect"],
+    }),
+    header_libs: [
+        "libqtivibratoreffect_headers",
+    ],
+    export_include_dirs: ["include"]
+}
+
+cc_binary {
+    name: "vendor.rafi.hardware.vibrator.service",
+    vendor: true,
+    cflags: Common_CFlags,
+    relative_install_path: "hw",
+    init_rc: ["vendor.rafi.hardware.vibrator.service.rc"],
+    vintf_fragments: [
+        "vendor.rafi.hardware.vibrator.service.xml",
+    ],
+    srcs: [
+        "service.cpp",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libutils",
+        "libbase",
+        "libbinder_ndk",
+        "android.hardware.vibrator-V2-ndk",
+        "vendor.rafi.hardware.vibrator.impl",
+    ],
+}
