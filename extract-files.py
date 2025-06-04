@@ -100,7 +100,12 @@ blob_fixups: blob_fixups_user_type = {
         
         'vendor/lib64/libultrahdr_rafi.so': blob_fixup()
         .replace_needed('libjpegdecoder.so', 'libjpegdecoder_rafi.so')
-                .replace_needed('libjpegencoder.so', 'libjpegencoder_rafi.so')
+                .replace_needed('libjpegencoder.so', 'libjpegencoder_rafi.so'),
+                
+                           ('vendor/bin/hw/android.hardware.audio.service-aidl.mediatek',
+     'vendor/lib64/android.hardware.audio.core-impl-mediatek.so', 'vendor/lib64/hw/android.hardware.soundtrigger3-impl.so'): blob_fixup()
+        .replace_needed('libaudio_aidl_conversion_common_ndk.so', 'libaudio_aidl_conversion_common_ndk_mtk.so'),
+                
 }  # fmt: skip
 
 module = ExtractUtilsModule(

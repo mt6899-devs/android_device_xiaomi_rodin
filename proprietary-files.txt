@@ -3,6 +3,22 @@
 # AEE
 vendor/lib64/libaedv.so
 
+# 内蔵オーディオ
+vendor/bin/hw/android.hardware.audio.service-aidl.mediatek;DISABLE_DEPS
+vendor/etc/init/android.hardware.audio.service-aidl.mediatek.rc
+vendor/etc/vintf/manifest/android.hardware.audio.effect.service-aidl.xml:vendor/etc/vintf/manifest/audio.effect.aidl.xml
+vendor/etc/vintf/manifest/android.hardware.audio.service-aidl.xml:vendor/etc/vintf/manifest/audio.service.xml
+vendor/lib64/hw/android.hardware.audio.effect.aidl-impl-mediatek.so;DISABLE_DEPS
+vendor/lib64/hw/vendor.mediatek.hardware.audio-impl.so
+vendor/lib64/hw/android.hardware.soundtrigger3-impl.so;DISABLE_DEPS
+vendor/lib64/libaudio_aidl_conversion_common_ndk.so:vendor/lib64/libaudio_aidl_conversion_common_ndk_mtk.so;FIX_SONAME;DISABLE_DEPS
+vendor/lib64/libaudiopolicyconfigxml_mtk_vendor.so
+vendor/lib64/android.hardware.bluetooth.audio-impl-mediatek.so
+vendor/lib64/android.hardware.audio.core-impl-mediatek.so;DISABLE_DEPS
+vendor/lib64/vendor.mediatek.hardware.audio-V1-ndk.so 
+vendor/lib64/android.media.audio.common.types-V5-ndk.so
+vendor/etc/vintf/manifest/bluetooth_audio.xml
+
 # Audio
 vendor/firmware/aw882xx_acf.bin
 vendor/lib64/hw/audio.primary.mediatek.so;SYMLINK=vendor/lib64/hw/audio.primary.mt6899.so

@@ -72,17 +72,35 @@ $(call soong_config_set,android_hardware_audio,run_64bit,true)
 TARGET_EXCLUDES_AUDIOFX := true
 
 PRODUCT_PACKAGES += \
-    android.hardware.audio.service \
-    android.hardware.audio@7.1-impl \
-    android.hardware.audio.effect@7.0-impl \
-    android.hardware.soundtrigger@2.3-impl
-
+    android.hardware.soundtrigger3-V2-ndk.vendor \
+    libalsautilsv2.vendor
+    
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
     audio.primary.default \
     audio.r_submix.default \
     audio.usb.default \
-    audio_policy.stub
+    audio_policy.stub \
+    libaecsw \
+        libagc1sw \
+        libagc2sw \
+        libbassboostsw \
+        libbundleaidl \
+        libdownmixaidl \
+        libdynamicsprocessingaidl \
+        libenvreverbsw \
+        libequalizersw \
+        libextensioneffect \
+        libhapticgeneratoraidl \
+        libloudnessenhanceraidl \
+        libnssw \
+        libpreprocessingaidl \
+        libpresetreverbsw \
+        libreverbaidl \
+        libspatializersw \
+        libvirtualizersw \
+        libvisualizeraidl \
+        libvolumesw
 
 PRODUCT_PACKAGES += \
     MtkInCallService
@@ -98,11 +116,7 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml
-
-# Bluetooth
-PRODUCT_PACKAGES += \
-    android.hardware.bluetooth.audio-impl
-
+    
 # ConsumerIr
 PRODUCT_PACKAGES += \
     android.hardware.ir-service.example
