@@ -1711,7 +1711,7 @@ vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so
 vendor/lib64/hw/sensors.elliptic@2.0.so
 vendor/lib64/hw/sensors.mediatek.V2.0.so;SYMLINK=vendor/lib64/hw/sensors.mt6899.so
 vendor/lib64/libhfmanager.so
-vendor/lib64/libnotifyaudiohal.so|fe4ea475de5a45ee1c1ebb0f4c05c2a6827b53f8
+vendor/lib64/libnotifyaudiohal.so;FIX_SONAME
 
 # Sensors (citsensor)
 odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl
