@@ -14,8 +14,7 @@ android_app {
     static_libs: [
         "androidx.core_core",
         "org.lineageos.settings.resources",
-        "SettingsLib",
-        "vendor.xiaomi.hw.touchfeature-V1-java"
+        "SettingsLib"
     ],
     required: [
         "privapp_whitelist_com.xiaomi.settings.xml",

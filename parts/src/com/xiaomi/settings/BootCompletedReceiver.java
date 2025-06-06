@@ -14,19 +14,19 @@ import android.database.ContentObserver;
 import android.hardware.display.DisplayManager;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.ServiceManager;
+import android.os.Parcel;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.Display;
 import android.view.Display.HdrCapabilities;
-import vendor.xiaomi.hw.touchfeature.ITouchFeature;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
     private static final String TAG = "XiaomiParts";
     private static final boolean DEBUG = true;
     private static final int DOUBLE_TAP_TO_WAKE_MODE = 14;
 
-    private ITouchFeature xiaomiTouchFeatureAidl;
 
     @Override
     public void onReceive(final Context context, Intent intent) {
@@ -56,27 +56,55 @@ public class BootCompletedReceiver extends BroadcastReceiver {
     }
 
     private void updateTapToWakeStatus(Context context) {
-        try {
-            if (xiaomiTouchFeatureAidl == null) {
-                try {
-                    var name = "default";
-                    var fqName =
-                            vendor.xiaomi.hw.touchfeature.ITouchFeature.DESCRIPTOR + "/" + name;
-                    var binder = android.os.Binder.allowBlocking(
-                            android.os.ServiceManager.waitForDeclaredService(fqName));
-                    xiaomiTouchFeatureAidl =
-                            vendor.xiaomi.hw.touchfeature.ITouchFeature.Stub.asInterface(binder);
-                } catch (Exception e) {
-                    Log.e(TAG, "Failed to initialize Touch Feature service", e);
-                }
-            }
+    final int TRANSACTION_setModeValue = 9; //    AIDL区画コード
+    final String SERVICE_NAME = "vendor.xiaomi.hw.touchfeature.ITouchFeature/default";
 
-            boolean enabled = Settings.Secure.getInt(context.getContentResolver(),
-                                      Settings.Secure.DOUBLE_TAP_TO_WAKE, 0)
-                    == 1;
-            xiaomiTouchFeatureAidl.setTouchMode(0, DOUBLE_TAP_TO_WAKE_MODE, enabled ? 1 : 0);
-        } catch (Exception e) {
-            Log.e(TAG, "Failed to update Tap to Wake status", e);
+    Parcel data = Parcel.obtain();
+    Parcel reply = Parcel.obtain();
+
+    try {
+        // Servicemanagerから直接バインダーを取得する
+        IBinder binder = ServiceManager.getService(SERVICE_NAME);
+        if (binder == null) {
+            Log.e(TAG, "Cannot get ITouchFeature service.");
+            return;
         }
+
+        // パラメータセット
+        boolean enabled = Settings.Secure.getInt(
+                context.getContentResolver(), Settings.Secure.DOUBLE_TAP_TO_WAKE, 0) == 1;
+
+        int touchId = 0;
+        int controlMode = DOUBLE_TAP_TO_WAKE_MODE; // ダブルタップで起動
+        int modeValue = enabled ? 1 : 0;
+
+        // AIDLトークン
+        data.writeInterfaceToken("vendor.xiaomi.hw.touchfeature.ITouchFeature");
+
+        // 3つの引数を持つパラメータの記述
+        data.writeInt(touchId);
+        data.writeInt(controlMode);
+        data.writeInt(modeValue);
+
+        // 手動送信
+        binder.transact(TRANSACTION_setModeValue, data, reply, 0);
+
+        // 荷物から返品を受け取る
+        reply.readException(); // 重要！！！！！！！!
+        int result = reply.readInt();
+
+        if (result != 0) {
+            Log.e(TAG, "[Parcel] TouchFeatureService returned error code: " + result);
+        } else {
+            Log.d(TAG, "[Parcel] Tap to Wake status updated successfully.");
+        }
+
+    } catch (Exception e) {
+        Log.e(TAG, "[Parcel] Failed to update Tap to Wake status", e);
+    } finally {
+        data.recycle();
+        reply.recycle();
     }
 }
+}
+//  SIGN OFF RAFI 2025-6-6
