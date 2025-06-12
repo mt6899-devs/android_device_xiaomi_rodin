@@ -69,18 +69,15 @@ persist.vendor.camera3.pipeline.bufnum.min.low_ram.rsso=5
 persist.vendor.camera3.pipeline.bufnum.base.rsso=4
 persist.vendor.camera3.pipeline.bufnum.min.high_ram.fdyuv=5
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=5
-ro.vendor.camera.insensorzoom.support=0
-ro.vendor.camera.isp.support.colorspace=0
-persist.vendor.mifaced.fastlaunch=1
-ro.vendor.camera3.zsl.project=400
-persist.sys.miui.camera.version=mtk
+ro.vendor.dynamiccamera.ability_level=2
+ro.vendor.afbc.enable=3
+ro.vendor.hdr10plus.enable=1
 ro.vendor.mtk_camera_app_version=3
 ro.vendor.mtk_video_hevc_enc_support=1
 vendor.camera.mdp.cz.enable=1
 vendor.camera.mdp.dre.enable=1
 vendor.mtk.camera.app.fd.video=1
 ro.vendor.camera3.zsl.default=260
-ro.vendor.mtk_aov_app_support=1
 
 # Charging
 persist.vendor.accelerate.charge=true
