@@ -9,6 +9,8 @@ allow hal_audio_default sensors_device:chr_file rw_file_perms;
 allow hal_audio_default sound_device:chr_file rw_file_perms;
 allow hal_audio_default sysfs_f0_value:file r_file_perms;
 allow hal_audio_default sysfs_re25_calib:file rw_file_perms;
+allow hal_audio_default fs16xx_device:chr_file { ioctl read write open };
+rw_dir_file(hal_audio_default mtk_audiohal_data_file)
 
 # Dolby
 binder_call(hal_audio_default, hal_dms_default)
