@@ -7,6 +7,7 @@ genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/brightness_cl
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param                         u:object_r:vendor_displayfeature_sysfs:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/panel_info                         u:object_r:vendor_displayfeature_sysfs:s0
 genfscon sysfs /devices/virtual/mi_display/disp_feature/disp-DSI-0/wp_info                            u:object_r:vendor_displayfeature_sysfs:s0
+genfscon sysfs /devices/platform/mtk-leds/leds/lcd-backlight                             u:object_r:sysfs_leds:s0
 
 # Extcon
 genfscon sysfs /devices/platform/extcon-usb/extcon/extcon1/cable.0/name                               u:object_r:sysfs_extcon:s0
