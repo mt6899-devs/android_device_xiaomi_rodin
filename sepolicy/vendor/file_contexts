@@ -63,6 +63,7 @@
 # Dolby Vision
 /(vendor|system/vendor)/bin/hw/vendor\.dolby\.media\.c2-service-vision                                                             u:object_r:mediacodec_exec:s0
 /(vendor|system/vendor)/bin/hw/vendor\.dolby\.media\.c2-default-service-dax                                   u:object_r:mediacodec_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-mediatek-64b               u:object_r:mtk_hal_c2_exec:s0
 
 # Fido
 /(odm|vendor/odm|system/vendor)/bin/fidoca_mitee                                                       u:object_r:hal_mfidoca_default_exec:s0
