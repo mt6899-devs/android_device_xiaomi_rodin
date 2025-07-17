@@ -123,3 +123,6 @@
 
 # Vibrator
 /(vendor|system/vendor)/bin/hw/vendor\.rafi\.hardware\.vibrator\.service                                u:object_r:hal_vibrator_default_exec:s0
+
+# Wifi
+/(vendor|system/vendor)/bin/hw/wifi-lazy u:object_r:hal_wifi_default_exec:s0
