@@ -3,6 +3,9 @@ attribute vendor_hal_displayfeature;
 attribute vendor_hal_displayfeature_client;
 attribute vendor_hal_displayfeature_server;
 
+# Dolby
+typeattribute hal_audio_default hal_dms_client;
+
 # Mlipay
 attribute hal_mlipay;
 attribute hal_mlipay_client;

@@ -5,6 +5,9 @@ vendor.mediatek.hardware.audio.IMtkAudio/default u:object_r:hal_audio_service:s0
 # Display
 vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default       u:object_r:vendor_hal_displayfeature_service:s0
 
+# Dolby 
+vendor.dolby.dms.IDms/default    u:object_r:hal_aidl_dms_service:s0
+
 # Fido
 vendor.xiaomi.hardware.mfidoca.IFidoService/default       u:object_r:hal_mfidoca_service:s0
 

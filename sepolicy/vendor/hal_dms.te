@@ -1,6 +1,6 @@
 binder_call(hal_dms_client, hal_dms_server)
+binder_use(hal_dms_server)
 
-add_hwservice(hal_dms_server, hal_dms_hwservice)
-allow hal_dms_client hal_dms_hwservice:hwservice_manager find;
+vndbinder_use(hal_dms)
 
-binder_call(hal_dms, platform_app)
+hal_attribute_service(hal_dms, hal_aidl_dms_service)
