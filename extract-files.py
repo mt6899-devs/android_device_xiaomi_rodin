@@ -103,7 +103,7 @@ blob_fixups: blob_fixups_user_type = {
                 .replace_needed('libjpegencoder.so', 'libjpegencoder_rafi.so'),
                 
                            ('vendor/bin/hw/android.hardware.audio.service-aidl.mediatek',
-     'vendor/lib64/android.hardware.audio.core-impl-mediatek.so', 'vendor/lib64/hw/android.hardware.soundtrigger3-impl.so'): blob_fixup()
+     'vendor/lib64/android.hardware.audio.core-impl-mediatek.so', 'vendor/lib64/hw/android.hardware.soundtrigger3-impl.so', 'vendor/lib64/libmisoundfx_mtk_aidl_ext.so', 'vendor/lib64/libswspatializer_mtk_aidl_ext.so', 'vendor/lib64/soundfx/libspatializermtkaidl.so', 'vendor/lib64/soundfx/libswdapaidl.so', 'vendor/lib64/soundfx/libswgamedapaidl.so', 'vendor/lib64/soundfx/libswspatializeraidl.so'): blob_fixup()
         .replace_needed('libaudio_aidl_conversion_common_ndk.so', 'libaudio_aidl_conversion_common_ndk_mtk.so'),
                 
 }  # fmt: skip

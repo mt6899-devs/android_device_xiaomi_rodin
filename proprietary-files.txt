@@ -18,6 +18,15 @@ vendor/lib64/android.hardware.audio.core-impl-mediatek.so;DISABLE_DEPS
 vendor/lib64/vendor.mediatek.hardware.audio-V1-ndk.so 
 vendor/lib64/android.media.audio.common.types-V5-ndk.so
 vendor/etc/vintf/manifest/bluetooth_audio.xml
+vendor/lib64/soundfx/libspatializermtkaidl.so;DISABLE_DEPS
+vendor/lib64/soundfx/libdlbvolaidl.so
+vendor/lib64/soundfx/libswdapaidl.so;DISABLE_DEPS
+vendor/lib64/soundfx/libswgamedapaidl.so;DISABLE_DEPS
+vendor/lib64/soundfx/libswspatializeraidl.so;DISABLE_DEPS
+vendor/lib64/libmisoundfx_mtk_aidl_ext.so;DISABLE_DEPS
+vendor/lib64/libmisoundsa.so
+vendor/lib64/libswspatializer_mtk_aidl_ext.so;DISABLE_DEPS
+vendor/lib64/libmis6.so
 
 # Audio
 vendor/firmware/aw882xx_acf.bin
